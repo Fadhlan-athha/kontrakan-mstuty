@@ -86,14 +86,22 @@ include '../includes/admin_header.php';
                 
                 <div class="form-group mb-3">
                     <label class="form-label-custom">Nama Tipe</label>
-                    <input type="text" name="nama_tipe" class="form-control-custom" value="<?= htmlspecialchars($row['nama_tipe']) ?>" required>
+                    <select name="nama_tipe" class="form-control-custom" required>
+                        <option value="" disabled>-- Pilih Nama Tipe --</option>
+                        <?php 
+                        $tipes = ['Tipe Merkurius', 'Tipe Venus', 'Tipe Bumi', 'Tipe Mars', 'Tipe Jupiter', 'Tipe Saturnus', 'Tipe Uranus', 'Tipe Neptunus', 'Tipe Pluto', 'Tipe Matahari', 'Tipe Bulan', 'Tipe Bintang'];
+                        foreach($tipes as $t): 
+                        ?>
+                        <option value="<?= $t ?>" <?= $row['nama_tipe'] == $t ? 'selected' : '' ?>><?= $t ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
                 
                 <div class="form-group mb-3">
                     <label class="form-label-custom">Harga Sewa (Per Bulan)</label>
                     <div class="input-icon-wrap">
                         <span style="position:absolute; left:13px; top:50%; transform:translateY(-50%); font-weight:600; color:var(--text-muted);">Rp</span>
-                        <input type="number" name="harga_sewa" class="form-control-custom" style="padding-left:45px;" value="<?= $row['harga_sewa'] ?>" required>
+                        <input type="text" name="harga_sewa" class="form-control-custom" style="padding-left:45px;" value="<?= number_format($row['harga_sewa'], 0, '', '.') ?>" oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')" required>
                     </div>
                 </div>
 
@@ -180,4 +188,4 @@ include '../includes/admin_header.php';
     </form>
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../includes/admin_footer.php'; ?>

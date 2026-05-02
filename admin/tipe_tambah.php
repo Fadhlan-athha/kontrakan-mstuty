@@ -63,14 +63,28 @@ include '../includes/admin_header.php';
                 
                 <div class="form-group mb-3">
                     <label class="form-label-custom">Nama Tipe</label>
-                    <input type="text" name="nama_tipe" class="form-control-custom" required>
+                    <select name="nama_tipe" class="form-control-custom" required>
+                        <option value="" disabled selected>-- Pilih Nama Tipe --</option>
+                        <option value="Tipe Merkurius">Tipe Merkurius</option>
+                        <option value="Tipe Venus">Tipe Venus</option>
+                        <option value="Tipe Bumi">Tipe Bumi</option>
+                        <option value="Tipe Mars">Tipe Mars</option>
+                        <option value="Tipe Jupiter">Tipe Jupiter</option>
+                        <option value="Tipe Saturnus">Tipe Saturnus</option>
+                        <option value="Tipe Uranus">Tipe Uranus</option>
+                        <option value="Tipe Neptunus">Tipe Neptunus</option>
+                        <option value="Tipe Pluto">Tipe Pluto</option>
+                        <option value="Tipe Matahari">Tipe Matahari</option>
+                        <option value="Tipe Bulan">Tipe Bulan</option>
+                        <option value="Tipe Bintang">Tipe Bintang</option>
+                    </select>
                 </div>
                 
                 <div class="form-group mb-3">
                     <label class="form-label-custom">Harga Sewa (Per Bulan)</label>
                     <div class="input-icon-wrap">
                         <span style="position:absolute; left:13px; top:50%; transform:translateY(-50%); font-weight:600; color:var(--text-muted);">Rp</span>
-                        <input type="number" name="harga_sewa" class="form-control-custom" style="padding-left:45px;" required>
+                        <input type="text" name="harga_sewa" class="form-control-custom" style="padding-left:45px;" oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')" required>
                     </div>
                 </div>
 
@@ -160,4 +174,4 @@ include '../includes/admin_header.php';
     </form>
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../includes/admin_footer.php'; ?>

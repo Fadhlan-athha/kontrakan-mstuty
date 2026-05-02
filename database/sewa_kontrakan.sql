@@ -1,8 +1,3 @@
--- =========================================
--- DATABASE: sewa_kontrakan
--- SISTEM INFORMASI BISNIS SEWA KONTRAKAN MS. TUTY
--- =========================================
-
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+07:00";

@@ -80,4 +80,4 @@ include '../includes/admin_header.php';
     </div>
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '../includes/admin_footer.php'; ?>
