@@ -24,6 +24,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    // Cek apakah user sudah memiliki pemesanan aktif
+    $stmt_check = $conn->prepare("SELECT id FROM pemesanan WHERE user_id = ? AND status IN ('Menunggu Konfirmasi', 'Diterima')");
+    $stmt_check->bind_param("i", $user_id);
+    $stmt_check->execute();
+    $res_check = $stmt_check->get_result();
+
+    if ($res_check->num_rows > 0) {
+        $_SESSION['error'] = "Anda masih memiliki pemesanan aktif. Anda hanya dapat memesan 1 kontrakan dalam satu waktu.";
+        header("Location: ../tipe_kontrakan.php");
+        exit;
+    }
+
     $stmt = $conn->prepare("INSERT INTO pemesanan (kode_pemesanan, user_id, tipe_id, harga_sewa, tanggal_pesan, tanggal_mulai, durasi_sewa, total_estimasi, catatan, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
     $stmt->bind_param("siidssidss", $kode_pemesanan, $user_id, $tipe_id, $harga_sewa, $tanggal_pesan, $tanggal_mulai, $durasi_sewa, $total_estimasi, $catatan, $status);
 

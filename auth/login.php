@@ -53,6 +53,13 @@ include '../includes/header.php';
                 <p>Silakan login untuk melanjutkan</p>
             </div>
 
+            <?php if (isset($_SESSION['success'])): ?>
+                <div class="alert-custom alert-success">
+                    <i class="fa-solid fa-circle-check" style="margin-right:5px;"></i> <?= htmlspecialchars($_SESSION['success']) ?>
+                    <?php unset($_SESSION['success']); ?>
+                </div>
+            <?php endif; ?>
+
             <?php if ($error): ?>
                 <div class="alert-custom alert-error">
                     <i class="fa-solid fa-circle-exclamation" style="margin-right:5px;"></i> <?= htmlspecialchars($error) ?>

@@ -59,7 +59,7 @@ CREATE TABLE IF NOT EXISTS `pemesanan` (
   `durasi_sewa` TINYINT NOT NULL DEFAULT 1 COMMENT 'Dalam bulan',
   `total_estimasi` DECIMAL(15,2) NOT NULL,
   `catatan` TEXT DEFAULT NULL,
-  `status` ENUM('Menunggu Konfirmasi','Diterima','Ditolak') NOT NULL DEFAULT 'Menunggu Konfirmasi',
+  `status` ENUM('Menunggu Konfirmasi','Diterima','Ditolak','Dibatalkan') NOT NULL DEFAULT 'Menunggu Konfirmasi',
   `keterangan_admin` TEXT DEFAULT NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
@@ -80,7 +80,7 @@ CREATE TABLE IF NOT EXISTS `tagihan` (
   `biaya_lain` DECIMAL(15,2) NOT NULL DEFAULT 0,
   `total_tagihan` DECIMAL(15,2) NOT NULL DEFAULT 0,
   `tanggal_jatuh_tempo` DATE NOT NULL,
-  `status` ENUM('Belum Dibayar','Menunggu Verifikasi','Lunas','Terlambat') NOT NULL DEFAULT 'Belum Dibayar',
+  `status` ENUM('Belum Dibayar','Menunggu Verifikasi','Lunas','Terlambat','Dibatalkan') NOT NULL DEFAULT 'Belum Dibayar',
   `keterangan` TEXT DEFAULT NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`pemesanan_id`) REFERENCES `pemesanan`(`id`) ON DELETE CASCADE
@@ -122,12 +122,9 @@ CREATE TABLE IF NOT EXISTS `review` (
 -- password: admin123
 -- =========================================
 INSERT INTO `users` (`nama`, `email`, `no_hp`, `username`, `password`, `alamat`, `role`) VALUES
-('Admin Ms. Tuty', 'admin@kontrakan.com', '628123456789', 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', NULL, 'admin');
+('Admin Ms. Tuty', 'admin@kontrakan.com', '628123456789', 'admin', '$2y$10$HGCN3cl.GQB39WO6hZGV2eW8d35ea/otGonOGbu493hcXQ431nguC', NULL, 'admin');
 
--- password: user123
-INSERT INTO `users` (`nama`, `email`, `no_hp`, `username`, `password`, `alamat`, `role`) VALUES
-('Budi Santoso', 'budi@kontrakan.com', '628111222333', 'budi', '$2y$10$TKh8H1.PsX6bL8z5SJf9L.vxZ9.B.FkDgB2M0Z.CQ8iVJrT3Jf5Hy', 'Jl. Melati No. 5, Bandung', 'user'),
-('Siti Rahayu', 'siti@kontrakan.com', '628444555666', 'siti', '$2y$10$TKh8H1.PsX6bL8z5SJf9L.vxZ9.B.FkDgB2M0Z.CQ8iVJrT3Jf5Hy', 'Jl. Mawar No. 12, Bandung', 'user');
+-- Data user Budi dan Siti dihapus sesuai permintaan simulasi
 
 -- =========================================
 -- DATA AWAL: Tipe Kontrakan
@@ -144,26 +141,6 @@ INSERT INTO `tipe_kontrakan` (`nama_tipe`, `harga_sewa`, `luas`, `kamar_mandi`, 
 ('Tipe Bumi', 1400000.00, '5x7 m²', 1, 'Air Flat', 'Token', 1, 1, 1, 1, '24 Jam', 'Hunian asri yang berada di lantai dasar, akses lebih mudah untuk keluar masuk kendaraan.', 'Tersedia'),
 ('Tipe Matahari', 1700000.00, '6x8 m²', 1, 'Air Flat', 'Pascabayar', 1, 1, 1, 1, '24 Jam', 'Unit paling mewah dengan ruang keluarga terpisah dan area parkir khusus mobil (bila ada). Sangat lapang.', 'Tersedia');
 
--- =========================================
--- DATA AWAL: Pemesanan
--- =========================================
-INSERT INTO `pemesanan` (`kode_pemesanan`, `user_id`, `tipe_id`, `harga_sewa`, `tanggal_pesan`, `tanggal_mulai`, `durasi_sewa`, `total_estimasi`, `catatan`, `status`) VALUES
-('PMB-20260401-001', 2, 2, 950000.00, '2026-04-01', '2026-04-01', 6, 5700000.00, 'Mohon kamar di lantai bawah', 'Diterima'),
-('PMB-20260415-002', 3, 1, 750000.00, '2026-04-15', '2026-05-01', 3, 2250000.00, NULL, 'Diterima');
-
--- =========================================
--- DATA AWAL: Tagihan
--- =========================================
-INSERT INTO `tagihan` (`kode_tagihan`, `pemesanan_id`, `bulan_tagihan`, `biaya_sewa`, `biaya_air`, `biaya_listrik`, `biaya_lain`, `total_tagihan`, `tanggal_jatuh_tempo`, `status`) VALUES
-('TGH-20260401-001', 1, '2026-04', 950000.00, 50000.00, 75000.00, 0.00, 1075000.00, '2026-04-10', 'Terlambat'),
-('TGH-20260501-002', 1, '2026-05', 950000.00, 50000.00, 80000.00, 0.00, 1080000.00, '2026-05-10', 'Belum Dibayar'),
-('TGH-20260501-003', 2, '2026-05', 750000.00, 45000.00, 60000.00, 0.00, 855000.00, '2026-05-10', 'Belum Dibayar');
-
--- =========================================
--- DATA AWAL: Review
--- =========================================
-INSERT INTO `review` (`user_id`, `tipe_id`, `rating`, `komentar`, `balasan_admin`) VALUES
-(2, 2, 5, 'Kontrakan bersih dan strategis, pemilik ramah dan responsif. Sangat puas tinggal di sini!', 'Terima kasih atas ulasan positifnya, semoga betah ya!'),
-(3, 1, 4, 'Tipe Merkurius cukup nyaman untuk sendiri, harga terjangkau. Lokasinya dekat pasar dan transportasi umum.', NULL);
+-- DATA AWAL PEMESANAN, TAGIHAN, REVIEW DIKOSONGKAN UNTUK SIMULASI
 
 COMMIT;

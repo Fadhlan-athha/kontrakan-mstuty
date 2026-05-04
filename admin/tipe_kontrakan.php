@@ -59,7 +59,7 @@ include '../includes/admin_header.php';
                         <td style="font-weight:600; color:var(--pink);">Rp <?= number_format($row['harga_sewa'],0,',','.') ?></td>
                         <td>
                             <div style="font-size:11px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:4px; max-width:200px;">
-                                <span style="background:#f0f4f8; padding:2px 6px; border-radius:4px;"><?= htmlspecialchars($row['luas']) ?></span>
+                                <span style="background:#f0f4f8; padding:2px 6px; border-radius:4px;"><?= htmlspecialchars(str_replace(['┬▓', '²'], '2', $row['luas'])) ?></span>
                                 <span style="background:#f0f4f8; padding:2px 6px; border-radius:4px;"><?= htmlspecialchars($row['air']) ?></span>
                                 <span style="background:#f0f4f8; padding:2px 6px; border-radius:4px;"><?= htmlspecialchars($row['listrik']) ?></span>
                             </div>

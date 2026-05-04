@@ -159,8 +159,12 @@ include '../includes/admin_header.php';
             </div>
         <?php endif; ?>
         
-        <div style="margin-top: 25px; text-align: center;">
+        <div style="margin-top: 25px; text-align: center; display:flex; gap:10px; justify-content:center;">
             <a href="tagihan.php" class="btn-sm-outline"><i class="fa-solid fa-arrow-left"></i> Kembali</a>
+            
+            <?php if ($tagihan['status'] !== 'Dibatalkan'): ?>
+            <a href="tagihan_batal.php?id=<?= $tagihan['id'] ?>" class="btn-sm-danger" onclick="return confirm('Yakin ingin membatalkan tagihan ini? Data tagihan tidak akan berlaku lagi.')"><i class="fa-solid fa-ban"></i> Batalkan Tagihan</a>
+            <?php endif; ?>
         </div>
     </div>
 

@@ -156,6 +156,7 @@ function badgeStatus($status) {
         'Menunggu Verifikasi' => 'badge-warning',
         'Lunas'               => 'badge-success',
         'Terlambat'           => 'badge-danger',
+        'Dibatalkan'          => 'badge-danger',
     ];
     $class = $map[$status] ?? 'badge-secondary';
     return '<span class="badge ' . $class . '">' . htmlspecialchars($status) . '</span>';

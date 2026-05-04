@@ -1,4 +1,9 @@
 <?php
+// Mencegah browser melakukan cache pada halaman ini agar JS terbaru selalu dimuat
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Cache-Control: post-check=0, pre-check=0", false);
+header("Pragma: no-cache");
+
 require_once '../config/koneksi.php';
 require_once '../includes/auth_check.php';
 
@@ -26,11 +31,14 @@ $pemesanan = $res->fetch_assoc();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $bulan_tagihan = bersihkan($conn, $_POST['bulan_tagihan']);
-    $biaya_sewa = (float)$_POST['biaya_sewa'];
-    $biaya_air = (float)$_POST['biaya_air'];
-    $biaya_listrik = (float)$_POST['biaya_listrik'];
-    $biaya_lain = (float)$_POST['biaya_lain'];
-    $total_tagihan = (float)$_POST['total_tagihan'];
+    $biaya_sewa = (float)str_replace('.', '', $_POST['biaya_sewa']);
+    $biaya_air = (float)str_replace('.', '', $_POST['biaya_air']);
+    $biaya_listrik = (float)str_replace('.', '', $_POST['biaya_listrik']);
+    $biaya_lain = (float)str_replace('.', '', $_POST['biaya_lain']);
+    
+    // Kalkulasi ulang di backend agar tidak bergantung pada JavaScript yang mungkin error/ter-cache
+    $total_tagihan = $biaya_sewa + $biaya_air + $biaya_listrik + $biaya_lain;
+    
     $tanggal_jatuh_tempo = bersihkan($conn, $_POST['tanggal_jatuh_tempo']);
     $keterangan = bersihkan($conn, $_POST['keterangan']);
     
@@ -82,28 +90,28 @@ include '../includes/admin_header.php';
                 <label class="form-label-custom">Biaya Sewa</label>
                 <div class="input-icon-wrap">
                     <span style="position:absolute; left:13px; top:50%; transform:translateY(-50%); font-weight:600; color:var(--text-muted);">Rp</span>
-                    <input type="number" name="biaya_sewa" id="biaya_sewa" class="form-control-custom" style="padding-left:45px;" value="<?= $pemesanan['harga_sewa'] ?>" required>
+                    <input type="text" name="biaya_sewa" id="biaya_sewa" class="form-control-custom harga-input-v2" style="padding-left:45px;" value="<?= number_format($pemesanan['harga_sewa'], 0, '', '.') ?>" required>
                 </div>
             </div>
             <div class="form-group mb-3">
                 <label class="form-label-custom">Biaya Air</label>
                 <div class="input-icon-wrap">
                     <span style="position:absolute; left:13px; top:50%; transform:translateY(-50%); font-weight:600; color:var(--text-muted);">Rp</span>
-                    <input type="number" name="biaya_air" id="biaya_air" class="form-control-custom" style="padding-left:45px;" value="0" required>
+                    <input type="text" name="biaya_air" id="biaya_air" class="form-control-custom harga-input-v2" style="padding-left:45px;" value="0" required>
                 </div>
             </div>
             <div class="form-group mb-3">
                 <label class="form-label-custom">Biaya Listrik</label>
                 <div class="input-icon-wrap">
                     <span style="position:absolute; left:13px; top:50%; transform:translateY(-50%); font-weight:600; color:var(--text-muted);">Rp</span>
-                    <input type="number" name="biaya_listrik" id="biaya_listrik" class="form-control-custom" style="padding-left:45px;" value="0" required>
+                    <input type="text" name="biaya_listrik" id="biaya_listrik" class="form-control-custom harga-input-v2" style="padding-left:45px;" value="0" required>
                 </div>
             </div>
             <div class="form-group mb-3">
                 <label class="form-label-custom">Biaya Lain-lain (Opsional)</label>
                 <div class="input-icon-wrap">
                     <span style="position:absolute; left:13px; top:50%; transform:translateY(-50%); font-weight:600; color:var(--text-muted);">Rp</span>
-                    <input type="number" name="biaya_lain" id="biaya_lain" class="form-control-custom" style="padding-left:45px;" value="0" required>
+                    <input type="text" name="biaya_lain" id="biaya_lain" class="form-control-custom harga-input-v2" style="padding-left:45px;" value="0" required>
                 </div>
             </div>
         </div>
@@ -115,7 +123,7 @@ include '../includes/admin_header.php';
 
         <div style="background: var(--pink-light); padding: 20px; border-radius: 8px; margin: 25px 0; border: 1px solid #f8bbd0; display:flex; justify-content:space-between; align-items:center;">
             <h6 style="margin:0; font-size:16px; color:var(--text);">Total Tagihan</h6>
-            <h3 id="total_tagihan_display" style="margin:0; font-size:24px; font-weight:700; color:var(--pink);">Rp <?= number_format($pemesanan['harga_sewa'],0,',','.') ?></h3>
+            <h3 id="total_tagihan_display_v2" style="margin:0; font-size:24px; font-weight:700; color:var(--pink);">Rp <?= number_format($pemesanan['harga_sewa'],0,',','.') ?></h3>
             <input type="hidden" name="total_tagihan" id="total_tagihan" value="<?= $pemesanan['harga_sewa'] ?>">
         </div>
 
@@ -125,5 +133,48 @@ include '../includes/admin_header.php';
         </div>
     </form>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('.harga-input-v2');
+    const totalDisplay = document.getElementById('total_tagihan_display_v2');
+    const totalHidden = document.getElementById('total_tagihan');
+
+    function formatNumber(num) {
+        if (!num) return '0';
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function hitungTotal() {
+        let total = 0;
+        inputs.forEach(input => {
+            // Hapus semua karakter yang bukan angka
+            let cleanStr = input.value.replace(/[^0-9]/g, '');
+            let parsed = parseInt(cleanStr, 10);
+            if (!isNaN(parsed)) {
+                total += parsed;
+            }
+        });
+        
+        totalDisplay.textContent = 'Rp ' + formatNumber(total);
+        totalHidden.value = total;
+    }
+
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            let val = this.value.replace(/[^0-9]/g, '');
+            if(val !== '') {
+                this.value = formatNumber(val);
+            } else {
+                this.value = '';
+            }
+            hitungTotal();
+        });
+    });
+    
+    // Jalankan sekali saat halaman dimuat untuk memastikan total sinkron
+    hitungTotal();
+});
+</script>
 
 <?php include '../includes/admin_footer.php'; ?>

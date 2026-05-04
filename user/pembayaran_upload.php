@@ -117,7 +117,7 @@ include '../includes/navbar.php';
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div class="form-group mb-3">
                             <label class="form-label-custom">Jumlah Transfer (Rp) <span style="color:red">*</span></label>
-                            <input type="text" name="jumlah_bayar" class="form-control-custom" value="<?= number_format($tagihan['total_tagihan'], 0, ',', '.') ?>" required>
+                            <input type="text" name="jumlah_bayar" class="form-control-custom" value="<?= number_format($tagihan['total_tagihan'], 0, ',', '.') ?>" oninput="this.value = this.value.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.')" required>
                         </div>
                         <div class="form-group mb-3">
                             <label class="form-label-custom">Metode Transfer <span style="color:red">*</span></label>

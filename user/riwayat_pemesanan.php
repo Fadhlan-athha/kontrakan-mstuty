@@ -71,6 +71,12 @@ include '../includes/navbar.php';
                                 <td><?= badgeStatus($row['status']) ?></td>
                                 <td style="max-width: 200px; font-size: 12px;">
                                     <?= !empty($row['keterangan_admin']) ? htmlspecialchars($row['keterangan_admin']) : '-' ?>
+                                    
+                                    <?php if($row['status'] === 'Menunggu Konfirmasi'): ?>
+                                    <div style="margin-top: 8px;">
+                                        <a href="pemesanan_batal.php?id=<?= $row['id'] ?>" class="btn-sm-danger" onclick="return confirm('Apakah Anda yakin ingin membatalkan pesanan ini?')" style="padding: 4px 8px; font-size: 11px;"><i class="fa-solid fa-times"></i> Batalkan</a>
+                                    </div>
+                                    <?php endif; ?>
                                 </td>
                             </tr>
                             <?php 

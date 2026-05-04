@@ -127,6 +127,12 @@ include '../includes/admin_header.php';
                 <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Langkah selanjutnya: Buat tagihan untuk pemesanan ini.</p>
                 <a href="tagihan_tambah.php?pemesanan_id=<?= $row['id'] ?>" class="btn-pink-full" style="text-align:center; text-decoration:none;"><i class="fa-solid fa-file-invoice-dollar"></i> Buat Tagihan</a>
             <?php endif; ?>
+            
+            <?php if (in_array($row['status'], ['Menunggu Konfirmasi', 'Diterima'])): ?>
+                <div style="margin-top: 20px;">
+                    <a href="pemesanan_batal.php?id=<?= $row['id'] ?>" class="btn-sm-danger" onclick="return confirm('PERINGATAN: Membatalkan pesanan ini akan mengubah statusnya secara permanen. Lanjutkan?')" style="display:block; text-align:center; padding:10px;"><i class="fa-solid fa-ban"></i> Batalkan Pesanan (Human Error)</a>
+                </div>
+            <?php endif; ?>
 
             <?php endif; ?>
 

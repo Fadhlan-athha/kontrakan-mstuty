@@ -36,9 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_param("ssssss", $nama, $email, $no_hp, $username, $hashed_password, $role);
             
             if ($stmt->execute()) {
-                $success = "Registrasi berhasil! Silakan login.";
-                // Clear post data
-                $_POST = array();
+                $_SESSION['success'] = "Registrasi berhasil! Silakan login.";
+                header("Location: login.php");
+                exit;
             } else {
                 $error = "Gagal mendaftar: " . $conn->error;
             }
