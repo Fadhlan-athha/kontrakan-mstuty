@@ -53,8 +53,47 @@ include 'includes/navbar.php';
 
         <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
             <!-- Kiri: Detail & Foto -->
-            <div class="card-custom" style="padding: 0;">
-                <img src="<?= $foto ?>" style="width: 100%; height: 400px; object-fit: cover; display: block;" alt="<?= htmlspecialchars($row['nama_tipe']) ?>">
+            <div class="card-custom" style="padding: 0; overflow: hidden;">
+                <div style="position: relative; width: 100%; height: 400px; overflow: hidden;">
+                    <div id="image-slider" style="display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -ms-overflow-style: none; scrollbar-width: none;">
+                        <?php 
+                        $photo_count = 0;
+                        if($row['foto_utama']): 
+                            $photo_count++;
+                        ?>
+                        <img src="assets/uploads/<?= $row['foto_utama'] ?>" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;" alt="<?= htmlspecialchars($row['nama_tipe']) ?>">
+                        <?php endif; ?>
+                        
+                        <?php 
+                        $stmt_gal = $conn->prepare("SELECT foto FROM foto_tipe WHERE tipe_id = ?");
+                        $stmt_gal->bind_param("i", $id);
+                        $stmt_gal->execute();
+                        $gal_res = $stmt_gal->get_result();
+                        
+                        while($g = $gal_res->fetch_assoc()): 
+                            $photo_count++;
+                        ?>
+                        <img src="assets/uploads/<?= $g['foto'] ?>" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;" alt="<?= htmlspecialchars($row['nama_tipe']) ?> Galeri">
+                        <?php endwhile; ?>
+                        
+                        <?php if($photo_count == 0): ?>
+                        <img src="<?= $foto ?>" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;" alt="<?= htmlspecialchars($row['nama_tipe']) ?>">
+                        <?php endif; ?>
+                    </div>
+                    
+                    <?php if ($photo_count > 1): ?>
+                    <button onclick="document.getElementById('image-slider').scrollBy({left: -document.getElementById('image-slider').offsetWidth, behavior: 'smooth'})" style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background 0.3s;" onmouseover="this.style.background='var(--pink)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button onclick="document.getElementById('image-slider').scrollBy({left: document.getElementById('image-slider').offsetWidth, behavior: 'smooth'})" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background 0.3s;" onmouseover="this.style.background='var(--pink)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'"><i class="fa-solid fa-chevron-right"></i></button>
+                    
+                    <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; background: rgba(0,0,0,0.6); padding: 6px 15px; border-radius: 20px;">
+                        <span style="color: white; font-size: 12px; font-weight: 500;"><i class="fa-solid fa-arrows-left-right" style="margin-right: 5px;"></i> Geser foto</span>
+                    </div>
+                    <?php endif; ?>
+                </div>
+                
+                <style>
+                #image-slider::-webkit-scrollbar { display: none; }
+                </style>
                 
                 <div style="padding: 30px;">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
@@ -72,7 +111,7 @@ include 'includes/navbar.php';
                     <h5 style="font-weight: 700; margin-bottom: 15px; font-size: 16px;">Fasilitas Lengkap</h5>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                         <div style="display: flex; align-items: center; gap: 10px; color: var(--text-muted);">
-                            <i class="fa-solid fa-vector-square text-pink" style="width: 20px;"></i> Luas: <?= htmlspecialchars($row['luas']) ?>
+                            <i class="fa-solid fa-vector-square text-pink" style="width: 20px;"></i> Luas: <?= htmlspecialchars(str_replace(['┬▓', '²'], '2', $row['luas'])) ?>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px; color: var(--text-muted);">
                             <i class="fa-solid fa-shower text-pink" style="width: 20px;"></i> Kamar Mandi: <?= $row['kamar_mandi'] > 0 ? 'Ada (Dalam)' : 'Tidak Ada' ?>

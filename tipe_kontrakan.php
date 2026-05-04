@@ -40,7 +40,7 @@ include 'includes/navbar.php';
                     </p>
 
                     <ul class="fasil-list mb-3">
-                        <li><i class="fa-solid fa-vector-square"></i> <?= htmlspecialchars($row['luas']) ?></li>
+                        <li><i class="fa-solid fa-vector-square"></i> <?= htmlspecialchars(str_replace(['┬▓', '²'], '2', $row['luas'])) ?></li>
                         <li><i class="fa-solid fa-shower"></i> <?= $row['kamar_mandi'] ?> K. Mandi</li>
                         <li><i class="fa-solid fa-bolt"></i> <?= htmlspecialchars($row['listrik']) ?></li>
                         <li><i class="fa-solid fa-droplet"></i> <?= htmlspecialchars($row['air']) ?></li>
