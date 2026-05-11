@@ -30,7 +30,7 @@ include '../includes/admin_header.php';
 <div style="display: grid; grid-template-columns: 350px 1fr; gap: 20px;">
     <!-- Kiri: Info Profil -->
     <div class="card-custom" style="padding: 30px; text-align: center;">
-        <div style="width: 80px; height: 80px; background: var(--pink-light); color: var(--pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; margin: 0 auto 20px;">
+        <div style="width: 80px; height: 80px; background: var(--light-pink); color: var(--primary-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; margin: 0 auto 20px;">
             <?= strtoupper(substr($user['nama'], 0, 1)) ?>
         </div>
         <h4 style="font-size: 18px; font-weight: 700; margin-bottom: 5px;"><?= htmlspecialchars($user['nama']) ?></h4>

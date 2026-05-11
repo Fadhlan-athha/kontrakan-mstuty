@@ -167,7 +167,7 @@ include '../includes/admin_header.php';
                                     badge.style.bottom = '5px';
                                     badge.style.left = '50%';
                                     badge.style.transform = 'translateX(-50%)';
-                                    badge.style.background = 'var(--pink)';
+                                    badge.style.background = 'var(--primary-pink)';
                                     badge.style.color = '#fff';
                                     badge.style.fontSize = '10px';
                                     badge.style.padding = '2px 6px';

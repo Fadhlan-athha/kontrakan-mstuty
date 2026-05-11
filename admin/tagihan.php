@@ -58,7 +58,7 @@ mysqli_query($conn, "UPDATE tagihan SET status = 'Terlambat' WHERE tanggal_jatuh
                         <td style="font-weight:600; color:var(--text);">Rp <?= number_format($row['total_tagihan'],0,',','.') ?></td>
                         <td><?= badgeStatus($row['status']) ?></td>
                         <td style="text-align:center;">
-                            <a href="tagihan_detail.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--pink); border-color:var(--pink);">Lihat Detail</a>
+                            <a href="tagihan_detail.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--primary-pink); border-color:var(--primary-pink);">Lihat Detail</a>
                         </td>
                     </tr>
                     <?php 

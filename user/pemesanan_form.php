@@ -95,13 +95,13 @@ include '../includes/navbar.php';
                         <textarea name="catatan" class="form-control-custom" rows="3" placeholder="Misal: Saya akan masuk tanggal 10 pagi."></textarea>
                     </div>
 
-                    <div style="background: var(--pink-light); padding: 20px; border-radius: 8px; margin: 25px 0; border: 1px solid #f8bbd0;">
+                    <div style="background: var(--light-pink); padding: 20px; border-radius: 8px; margin: 25px 0; border: 1px solid #f8bbd0;">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <div>
                                 <h6 style="margin:0; font-size:14px; color:var(--text);">Total Estimasi Sewa Awal</h6>
-                                <p style="margin:0; font-size:12px; color:var(--pink);">Harga Sewa &times; Durasi</p>
+                                <p style="margin:0; font-size:12px; color:var(--primary-pink);">Harga Sewa &times; Durasi</p>
                             </div>
-                            <h3 id="total_display" style="margin:0; font-size:24px; font-weight:700; color:var(--pink);">Rp <?= number_format($tipe['harga_sewa'],0,',','.') ?></h3>
+                            <h3 id="total_display" style="margin:0; font-size:24px; font-weight:700; color:var(--primary-pink);">Rp <?= number_format($tipe['harga_sewa'],0,',','.') ?></h3>
                             <input type="hidden" name="total_estimasi" id="total_estimasi" value="<?= $tipe['harga_sewa'] ?>">
                         </div>
                     </div>

@@ -54,7 +54,7 @@ include '../includes/admin_header.php';
                         <td><?= formatTanggal($row['tanggal_mulai']) ?></td>
                         <td><?= badgeStatus($row['status']) ?></td>
                         <td style="text-align:center;">
-                            <a href="pemesanan_detail.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--pink); border-color:var(--pink);">Proses / Detail</a>
+                            <a href="pemesanan_detail.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--primary-pink); border-color:var(--primary-pink);">Proses / Detail</a>
                         </td>
                     </tr>
                     <?php 

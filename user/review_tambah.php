@@ -59,7 +59,7 @@ include '../includes/navbar.php';
 
         <div class="card-custom" style="padding: 30px;">
             <div style="text-align: center; margin-bottom: 25px;">
-                <div style="font-size: 50px; color: var(--pink-light); margin-bottom: 10px;"><i class="fa-solid fa-comment-dots"></i></div>
+                <div style="font-size: 50px; color: var(--light-pink); margin-bottom: 10px;"><i class="fa-solid fa-comment-dots"></i></div>
                 <p style="color: var(--text-muted); font-size: 13px;">Bagaimana pengalaman Anda selama menyewa di Kontrakan Ms. Tuty? Ulasan Anda sangat berarti bagi kami.</p>
             </div>
 

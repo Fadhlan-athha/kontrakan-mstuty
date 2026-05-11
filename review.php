@@ -6,7 +6,7 @@ include 'includes/header.php';
 include 'includes/navbar.php';
 ?>
 
-<div style="background: var(--pink-light); padding: 40px 0;">
+<div style="background: var(--light-pink); padding: 40px 0;">
     <div style="max-width: 1140px; margin: 0 auto; padding: 0 20px; text-align: center;">
         <h1 style="font-size: 32px; font-weight: 700; color: var(--text);">Ulasan Penyewa</h1>
         <p style="color: var(--text-muted); margin-top: 10px;">Apa kata mereka yang sudah menyewa di Kontrakan Ms. Tuty?</p>
@@ -61,7 +61,7 @@ include 'includes/navbar.php';
 
                 <?php if (!empty($row['balasan_admin'])): ?>
                     <div class="review-reply">
-                        <div style="font-weight: 700; margin-bottom: 5px; color: var(--pink);"><i class="fa-solid fa-reply"></i> Balasan Admin:</div>
+                        <div style="font-weight: 700; margin-bottom: 5px; color: var(--primary-pink);"><i class="fa-solid fa-reply"></i> Balasan Admin:</div>
                         <p style="margin: 0; color: var(--text-muted);"><?= nl2br(htmlspecialchars($row['balasan_admin'])) ?></p>
                     </div>
                 <?php endif; ?>

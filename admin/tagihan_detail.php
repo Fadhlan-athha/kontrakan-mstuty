@@ -84,7 +84,7 @@ include '../includes/admin_header.php';
             </div>
             <div style="display: flex; justify-content: space-between; border-top: 1px dashed #cbd5e1; padding-top: 15px; font-weight: 700;">
                 <span>Total Tagihan</span>
-                <span style="color: var(--pink); font-size: 18px;">Rp <?= number_format($tagihan['total_tagihan'],0,',','.') ?></span>
+                <span style="color: var(--primary-pink); font-size: 18px;">Rp <?= number_format($tagihan['total_tagihan'],0,',','.') ?></span>
             </div>
         </div>
         

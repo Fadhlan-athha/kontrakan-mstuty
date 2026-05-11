@@ -5,7 +5,7 @@ include 'includes/header.php';
 include 'includes/navbar.php';
 ?>
 
-<div style="background: var(--pink-light); padding: 40px 0;">
+<div style="background: var(--light-pink); padding: 40px 0;">
     <div style="max-width: 1140px; margin: 0 auto; padding: 0 20px; text-align: center;">
         <h1 style="font-size: 32px; font-weight: 700; color: var(--text);">Tentang Kontrakan Ms. Tuty</h1>
         <p style="color: var(--text-muted); margin-top: 10px;">Informasi profil dan lingkungan sekitar kami</p>

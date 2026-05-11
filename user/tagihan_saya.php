@@ -70,7 +70,7 @@ mysqli_query($conn, "UPDATE tagihan SET status = 'Terlambat' WHERE tanggal_jatuh
                                 <td><?= formatBulanTagihan($row['bulan_tagihan']) ?></td>
                                 <td><?= htmlspecialchars($row['nama_tipe']) ?></td>
                                 <td style="<?= $row['status'] == 'Terlambat' ? 'color:#e74c3c; font-weight:700;' : '' ?>"><?= formatTanggal($row['tanggal_jatuh_tempo']) ?></td>
-                                <td style="font-weight:700; color:var(--pink);">Rp <?= number_format($row['total_tagihan'],0,',','.') ?></td>
+                                <td style="font-weight:700; color:var(--primary-pink);">Rp <?= number_format($row['total_tagihan'],0,',','.') ?></td>
                                 <td><?= badgeStatus($row['status']) ?></td>
                                 <td style="text-align:center;">
                                     <?php if ($row['status'] === 'Belum Dibayar' || $row['status'] === 'Terlambat'): ?>

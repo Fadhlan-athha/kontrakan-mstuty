@@ -66,7 +66,7 @@ include '../includes/admin_header.php';
                         </td>
                         <td style="max-width:250px; font-size:12.5px; color:var(--text-muted);">
                             <?php if(!empty($row['balasan_admin'])): ?>
-                                <div style="background:#f8fafc; padding:8px; border-radius:6px; border-left:3px solid var(--pink);">
+                                <div style="background:#f8fafc; padding:8px; border-radius:6px; border-left:3px solid var(--primary-pink);">
                                     <?= htmlspecialchars($row['balasan_admin']) ?>
                                 </div>
                             <?php else: ?>
@@ -75,7 +75,7 @@ include '../includes/admin_header.php';
                         </td>
                         <td style="text-align:center;">
                             <div style="display:flex; gap:5px; justify-content:center;">
-                                <a href="review_balas.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--pink); border-color:var(--pink);" title="Balas"><i class="fa-solid fa-reply"></i></a>
+                                <a href="review_balas.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--primary-pink); border-color:var(--primary-pink);" title="Balas"><i class="fa-solid fa-reply"></i></a>
                                 <a href="review_hapus.php?id=<?= $row['id'] ?>" class="btn-sm-danger confirm-delete" title="Hapus"><i class="fa-solid fa-trash"></i></a>
                             </div>
                         </td>

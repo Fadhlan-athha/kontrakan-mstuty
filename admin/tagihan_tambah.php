@@ -121,9 +121,9 @@ include '../includes/admin_header.php';
             <textarea name="keterangan" class="form-control-custom" rows="2" placeholder="Misal: Tagihan bulan ini sudah termasuk biaya perbaikan keran air."></textarea>
         </div>
 
-        <div style="background: var(--pink-light); padding: 20px; border-radius: 8px; margin: 25px 0; border: 1px solid #f8bbd0; display:flex; justify-content:space-between; align-items:center;">
+        <div style="background: var(--light-pink); padding: 20px; border-radius: 8px; margin: 25px 0; border: 1px solid #f8bbd0; display:flex; justify-content:space-between; align-items:center;">
             <h6 style="margin:0; font-size:16px; color:var(--text);">Total Tagihan</h6>
-            <h3 id="total_tagihan_display_v2" style="margin:0; font-size:24px; font-weight:700; color:var(--pink);">Rp <?= number_format($pemesanan['harga_sewa'],0,',','.') ?></h3>
+            <h3 id="total_tagihan_display_v2" style="margin:0; font-size:24px; font-weight:700; color:var(--primary-pink);">Rp <?= number_format($pemesanan['harga_sewa'],0,',','.') ?></h3>
             <input type="hidden" name="total_tagihan" id="total_tagihan" value="<?= $pemesanan['harga_sewa'] ?>">
         </div>
 

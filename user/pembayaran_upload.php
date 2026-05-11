@@ -104,7 +104,7 @@ include '../includes/navbar.php';
                     <strong style="display:block; margin-bottom:8px;">Informasi Tagihan:</strong>
                     Tipe: <?= htmlspecialchars($tagihan['nama_tipe']) ?><br>
                     Bulan: <?= formatBulanTagihan($tagihan['bulan_tagihan']) ?><br>
-                    Total Tagihan: <strong style="color:var(--pink); font-size:18px;">Rp <?= number_format($tagihan['total_tagihan'],0,',','.') ?></strong>
+                    Total Tagihan: <strong style="color:var(--primary-pink); font-size:18px;">Rp <?= number_format($tagihan['total_tagihan'],0,',','.') ?></strong>
                 </div>
 
                 <div style="background: #fff8e1; padding: 15px; border-radius: 8px; margin-bottom: 25px; border: 1px solid #ffe082; color: #b07d00; font-size:13px;">

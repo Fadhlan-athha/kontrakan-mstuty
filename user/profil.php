@@ -65,7 +65,7 @@ include '../includes/navbar.php';
         <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
             <div class="card-custom" style="padding: 30px;">
                 <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
-                    <div style="width: 80px; height: 80px; background: var(--pink-light); color: var(--pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700;">
+                    <div style="width: 80px; height: 80px; background: var(--light-pink); color: var(--primary-pink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700;">
                         <?= strtoupper(substr($user['nama'], 0, 1)) ?>
                     </div>
                     <div>

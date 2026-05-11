@@ -79,7 +79,7 @@ include '../includes/admin_header.php';
                         <td style="text-align:center;">
                             <div style="display:flex; gap:5px; justify-content:center;">
                                 <a href="user_detail.php?id=<?= $row['id'] ?>" class="btn-sm-outline" title="Detail"><i class="fa-solid fa-eye"></i></a>
-                                <a href="reset_password.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--pink); border-color:var(--pink);" title="Reset Password"><i class="fa-solid fa-key"></i></a>
+                                <a href="reset_password.php?id=<?= $row['id'] ?>" class="btn-sm-outline" style="color:var(--primary-pink); border-color:var(--primary-pink);" title="Reset Password"><i class="fa-solid fa-key"></i></a>
                                 <a href="users.php?hapus=<?= $row['id'] ?>" class="btn-sm-danger confirm-delete" title="Hapus"><i class="fa-solid fa-trash"></i></a>
                             </div>
                         </td>

@@ -65,16 +65,18 @@ include 'includes/navbar.php';
                         <?php endif; ?>
                         
                         <?php 
-                        $stmt_gal = $conn->prepare("SELECT foto FROM foto_tipe WHERE tipe_id = ?");
-                        $stmt_gal->bind_param("i", $id);
-                        $stmt_gal->execute();
-                        $gal_res = $stmt_gal->get_result();
-                        
-                        while($g = $gal_res->fetch_assoc()): 
+                        if(!empty($row['foto_2'])):
                             $photo_count++;
                         ?>
-                        <img src="assets/uploads/<?= $g['foto'] ?>" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;" alt="<?= htmlspecialchars($row['nama_tipe']) ?> Galeri">
-                        <?php endwhile; ?>
+                        <img src="assets/uploads/<?= $row['foto_2'] ?>" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;" alt="<?= htmlspecialchars($row['nama_tipe']) ?> Galeri">
+                        <?php endif; ?>
+                        
+                        <?php 
+                        if(!empty($row['foto_3'])):
+                            $photo_count++;
+                        ?>
+                        <img src="assets/uploads/<?= $row['foto_3'] ?>" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;" alt="<?= htmlspecialchars($row['nama_tipe']) ?> Galeri">
+                        <?php endif; ?>
                         
                         <?php if($photo_count == 0): ?>
                         <img src="<?= $foto ?>" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start;" alt="<?= htmlspecialchars($row['nama_tipe']) ?>">
@@ -82,8 +84,8 @@ include 'includes/navbar.php';
                     </div>
                     
                     <?php if ($photo_count > 1): ?>
-                    <button onclick="document.getElementById('image-slider').scrollBy({left: -document.getElementById('image-slider').offsetWidth, behavior: 'smooth'})" style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background 0.3s;" onmouseover="this.style.background='var(--pink)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'"><i class="fa-solid fa-chevron-left"></i></button>
-                    <button onclick="document.getElementById('image-slider').scrollBy({left: document.getElementById('image-slider').offsetWidth, behavior: 'smooth'})" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background 0.3s;" onmouseover="this.style.background='var(--pink)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button onclick="document.getElementById('image-slider').scrollBy({left: -document.getElementById('image-slider').offsetWidth, behavior: 'smooth'})" style="position: absolute; top: 50%; left: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background 0.3s;" onmouseover="this.style.background='var(--primary-pink)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button onclick="document.getElementById('image-slider').scrollBy({left: document.getElementById('image-slider').offsetWidth, behavior: 'smooth'})" style="position: absolute; top: 50%; right: 15px; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: background 0.3s;" onmouseover="this.style.background='var(--primary-pink)'" onmouseout="this.style.background='rgba(0,0,0,0.5)'"><i class="fa-solid fa-chevron-right"></i></button>
                     
                     <div style="position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; background: rgba(0,0,0,0.6); padding: 6px 15px; border-radius: 20px;">
                         <span style="color: white; font-size: 12px; font-weight: 500;"><i class="fa-solid fa-arrows-left-right" style="margin-right: 5px;"></i> Geser foto</span>
@@ -146,7 +148,7 @@ include 'includes/navbar.php';
                 <div class="card-custom" style="padding: 25px; position: sticky; top: 100px;">
                     <div style="text-align: center; margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
                         <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 5px;">Harga Sewa</p>
-                        <h3 style="font-size: 28px; font-weight: 700; color: var(--pink);">Rp <?= number_format($row['harga_sewa'], 0, ',', '.') ?></h3>
+                        <h3 style="font-size: 28px; font-weight: 700; color: var(--primary-pink);">Rp <?= number_format($row['harga_sewa'], 0, ',', '.') ?></h3>
                         <p style="color: var(--text-muted); font-size: 13px;">per bulan</p>
                     </div>
 

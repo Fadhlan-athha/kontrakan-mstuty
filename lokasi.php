@@ -23,7 +23,7 @@ $lokasi_cabang = [
 ];
 ?>
 
-<div style="background: var(--pink-light); padding: 40px 0;">
+<div style="background: var(--light-pink); padding: 40px 0;">
     <div style="max-width: 1140px; margin: 0 auto; padding: 0 20px; text-align: center;">
         <h1 style="font-size: 32px; font-weight: 700; color: var(--text);">Lokasi Kami</h1>
         <p style="color: var(--text-muted); margin-top: 10px;">Temukan berbagai cabang Kontrakan Ms. Tuty dengan mudah melalui peta di bawah ini</p>
@@ -36,7 +36,7 @@ $lokasi_cabang = [
         <?php foreach($lokasi_cabang as $index => $lokasi): ?>
         <div style="margin-bottom: 60px;">
             <div style="margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 10px;">
-                <h3 style="font-size: 22px; font-weight: 700; color: var(--pink);"><i class="fa-solid fa-map-location-dot" style="margin-right: 10px;"></i> <?= htmlspecialchars($lokasi['nama_cabang']) ?></h3>
+                <h3 style="font-size: 22px; font-weight: 700; color: var(--primary-pink);"><i class="fa-solid fa-map-location-dot" style="margin-right: 10px;"></i> <?= htmlspecialchars($lokasi['nama_cabang']) ?></h3>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 350px; gap: 40px;">
                 <!-- Kiri: Peta -->

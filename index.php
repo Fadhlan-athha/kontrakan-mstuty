@@ -63,7 +63,7 @@ include 'includes/navbar.php';
                 <h2 class="section-title">Tipe Pilihan</h2>
                 <div class="divider-pink"></div>
             </div>
-            <a href="tipe_kontrakan.php" style="color:var(--pink); font-weight:600; font-size:14px;">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="tipe_kontrakan.php" style="color:var(--primary-pink); font-weight:600; font-size:14px;">Lihat Semua <i class="fa-solid fa-arrow-right"></i></a>
         </div>
         
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">

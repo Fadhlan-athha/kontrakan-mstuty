@@ -96,7 +96,7 @@ mysqli_query($conn, "UPDATE tagihan SET status = 'Terlambat' WHERE tanggal_jatuh
                         <td style="font-weight:600; font-size:12px;"><?= htmlspecialchars($row['kode_tagihan']) ?></td>
                         <td style="font-weight:600;"><?= htmlspecialchars($row['nama']) ?></td>
                         <td>
-                            <div style="color:var(--pink); font-size:13px; font-weight:600;"><?= htmlspecialchars($row['nama_tipe']) ?></div>
+                            <div style="color:var(--primary-pink); font-size:13px; font-weight:600;"><?= htmlspecialchars($row['nama_tipe']) ?></div>
                             <div style="font-size:12px; color:var(--text-muted);"><?= formatBulanTagihan($row['bulan_tagihan']) ?></div>
                         </td>
                         <td style="font-weight:600;">Rp <?= number_format($row['total_tagihan'],0,',','.') ?></td>
@@ -120,7 +120,7 @@ mysqli_query($conn, "UPDATE tagihan SET status = 'Terlambat' WHERE tanggal_jatuh
 <div style="margin-top: 25px; text-align: right;">
     <div style="display: inline-block; background: #fff; padding: 20px 30px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border);">
         <p style="margin:0 0 5px 0; color:var(--text-muted); font-size:13px; font-weight:600;">Total Pendapatan (Status Lunas):</p>
-        <h3 style="margin:0; font-size:28px; font-weight:700; color:var(--pink);">Rp <?= number_format($total_pendapatan,0,',','.') ?></h3>
+        <h3 style="margin:0; font-size:28px; font-weight:700; color:var(--primary-pink);">Rp <?= number_format($total_pendapatan,0,',','.') ?></h3>
     </div>
 </div>
 <?php endif; ?>

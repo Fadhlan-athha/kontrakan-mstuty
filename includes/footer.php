@@ -21,9 +21,9 @@
         <div>
             <h6>Kontak Kami</h6>
             <ul>
-                <li><i class="fa-solid fa-location-dot" style="color:var(--pink); width:20px;"></i> Jl. Kayu Tinggi, Cakung, Jakarta Timur</li>
-                <li><i class="fa-brands fa-whatsapp" style="color:var(--pink); width:20px;"></i> 0888-0897-9807</li>
-                <li><i class="fa-solid fa-envelope" style="color:var(--pink); width:20px;"></i> admin@kontrakan.com</li>
+                <li><i class="fa-solid fa-location-dot" style="color:var(--primary-pink); width:20px;"></i> Jl. Kayu Tinggi, Cakung, Jakarta Timur</li>
+                <li><i class="fa-brands fa-whatsapp" style="color:var(--primary-pink); width:20px;"></i> 0888-0897-9807</li>
+                <li><i class="fa-solid fa-envelope" style="color:var(--primary-pink); width:20px;"></i> admin@kontrakan.com</li>
             </ul>
         </div>
     </div>

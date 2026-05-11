@@ -63,7 +63,7 @@ include '../includes/navbar.php';
                             ?>
                             <tr>
                                 <td style="font-weight:600; font-size:13px;"><?= htmlspecialchars($row['kode_pemesanan']) ?></td>
-                                <td style="font-weight:600; color:var(--pink);"><?= htmlspecialchars($row['nama_tipe']) ?></td>
+                                <td style="font-weight:600; color:var(--primary-pink);"><?= htmlspecialchars($row['nama_tipe']) ?></td>
                                 <td><?= formatTanggal($row['tanggal_pesan']) ?></td>
                                 <td><?= formatTanggal($row['tanggal_mulai']) ?></td>
                                 <td><?= $row['durasi_sewa'] ?> Bulan</td>

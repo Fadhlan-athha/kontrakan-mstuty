@@ -55,7 +55,7 @@ include '../includes/admin_header.php';
                 </div>
                 <div>
                     <label style="color:var(--text-muted); font-size:12px; font-weight:600;">Tipe Kontrakan</label>
-                    <div style="font-size:14px; font-weight:700; color:var(--pink);"><?= htmlspecialchars($row['nama_tipe']) ?></div>
+                    <div style="font-size:14px; font-weight:700; color:var(--primary-pink);"><?= htmlspecialchars($row['nama_tipe']) ?></div>
                     <div style="font-size:12px; color:var(--text-muted);">Rp <?= number_format($row['harga_sewa'],0,',','.') ?> / bulan</div>
                 </div>
             </div>
@@ -72,7 +72,7 @@ include '../includes/admin_header.php';
                     </div>
                     <div>
                         <label style="color:var(--text-muted); font-size:12px; font-weight:600;">Total Estimasi</label>
-                        <div style="font-size:16px; font-weight:700; color:var(--pink);">Rp <?= number_format($row['total_estimasi'],0,',','.') ?></div>
+                        <div style="font-size:16px; font-weight:700; color:var(--primary-pink);">Rp <?= number_format($row['total_estimasi'],0,',','.') ?></div>
                     </div>
                 </div>
             </div>

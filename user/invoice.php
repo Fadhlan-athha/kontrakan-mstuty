@@ -65,7 +65,7 @@ $no_invoice = 'INV-' . date('Ymd', strtotime($invoice['tanggal_bayar'])) . '-' .
     <div class="invoice-header">
         <div>
             <div style="font-size: 24px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 10px;">
-                <div style="background: var(--pink); color: #fff; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                <div style="background: var(--primary-pink); color: #fff; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
                     <i class="fa-solid fa-house-chimney"></i>
                 </div>
                 Kontrakan Ms. Tuty
@@ -77,7 +77,7 @@ $no_invoice = 'INV-' . date('Ymd', strtotime($invoice['tanggal_bayar'])) . '-' .
             </div>
         </div>
         <div style="text-align: right;">
-            <h2 style="font-size: 28px; font-weight: 700; color: var(--pink); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 2px;">Invoice</h2>
+            <h2 style="font-size: 28px; font-weight: 700; color: var(--primary-pink); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 2px;">Invoice</h2>
             <div style="color: var(--text-muted); font-size: 13px;">No: <?= $no_invoice ?></div>
         </div>
     </div>

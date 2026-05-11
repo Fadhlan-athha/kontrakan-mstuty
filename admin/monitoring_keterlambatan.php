@@ -62,7 +62,7 @@ $total_terlambat = mysqli_num_rows($result);
                             <div style="font-size:11px; color:var(--text-muted);"><i class="fa-brands fa-whatsapp text-pink"></i> <?= htmlspecialchars($row['no_hp']) ?></div>
                         </td>
                         <td>
-                            <div style="font-weight:600; color:var(--pink);"><?= htmlspecialchars($row['nama_tipe']) ?></div>
+                            <div style="font-weight:600; color:var(--primary-pink);"><?= htmlspecialchars($row['nama_tipe']) ?></div>
                             <div style="font-size:12px; color:var(--text-muted);">Tagihan: <?= formatBulanTagihan($row['bulan_tagihan']) ?></div>
                         </td>
                         <td style="color:#e74c3c; font-weight:500;"><?= formatTanggal($row['tanggal_jatuh_tempo']) ?></td>

@@ -45,7 +45,7 @@ if (!empty($filter_status)) {
     <style>
         body { font-family: 'Inter', sans-serif; font-size: 12px; color: #333; line-height: 1.5; padding: 20px; }
         .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 15px; }
-        .header h2 { margin: 0; font-size: 24px; color: #e91e8c; }
+        .header h2 { margin: 0; font-size: 24px; color: #EC6F8E; }
         .header p { margin: 5px 0 0 0; font-size: 14px; }
         .info { margin-bottom: 20px; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
@@ -62,7 +62,7 @@ if (!empty($filter_status)) {
 <body onload="window.print()">
 
 <div class="no-print" style="margin-bottom:20px;">
-    <button onclick="window.print()" style="padding:10px 20px; background:#e91e8c; color:#fff; border:none; border-radius:5px; cursor:pointer;">Cetak Ulang</button>
+    <button onclick="window.print()" style="padding:10px 20px; background:#EC6F8E; color:#fff; border:none; border-radius:5px; cursor:pointer;">Cetak Ulang</button>
 </div>
 
 <div class="header">
@@ -117,7 +117,7 @@ if (!empty($filter_status)) {
     <tfoot>
         <tr>
             <th colspan="4" class="text-right" style="font-size: 14px;">Total Pendapatan Lunas :</th>
-            <th class="text-right" style="font-size: 14px; color: #e91e8c;">Rp <?= number_format($total_pendapatan,0,',','.') ?></th>
+            <th class="text-right" style="font-size: 14px; color: #EC6F8E;">Rp <?= number_format($total_pendapatan,0,',','.') ?></th>
             <th colspan="2"></th>
         </tr>
     </tfoot>
